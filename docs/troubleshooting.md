@@ -42,3 +42,16 @@ musicbee-manage tabs 3 1   # move tab 3 to the first position
 ### Some skins have broken/ugly window borders or missing min/max/close buttons
 
 Try enabling or disabling `View > Skins > Skin Window Borders`. Unfortunately, there is no confirmed solution that works for every skin.
+
+### KDE panel/toolbar pops up when hovering the wave bar
+
+With an auto-hiding or "dodge windows" panel, hovering the wave bar can sometimes make the panel slide out. Wine occasionally shows MusicBee's tooltip as a normal window that asks for attention, and Plasma reveals the panel for it.
+
+Add a window rule in `System Settings > Window Management > Window Rules`:
+
+1. Add a new rule. Set `Window class` to `Exact match` with `musicbee.exe`.
+2. Set `Window title` to `Regular expression` with `^$` (only matches windows without a title, such as tooltips).
+3. Set `Window types` to `Normal Window` only.
+4. Add the properties `Skip taskbar`, `Skip pager` and `Skip switcher`, each set to `Force` and `Yes`.
+
+Apply the rule; no restart is needed.
